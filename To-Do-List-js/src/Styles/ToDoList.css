@@ -1,0 +1,131 @@
+:root {
+  --primary: #4a90e2;       /* soft blue */
+  --primary-dark: #357ab8;
+  --accent: #50e3c2;        /* teal accent */
+  --danger: #e94e77;        /* pink-red for delete */
+  --bg-light: #f9f9f9;
+  --bg-task: #ffffff;
+  --text-dark: #333;
+  --text-light: #777;
+}
+
+.to-do-container {
+  max-width: 600px;
+  min-width: 280px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 1px solid var(--text-light);
+  border-radius: 12px;
+  background: var(--bg-light);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+.inputbox {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary);
+  color: white;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+.filters {
+  margin: 10px 0 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  background: var(--accent);
+}
+
+.filters button:hover {
+  background: #3cc0a5;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  background: var(--bg-task);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+li input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+li div button {
+  margin-left: 6px;
+}
+
+li div button:last-child {
+  background: var(--danger);
+}
+
+li div button:last-child:hover {
+  background: #c73d61;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+/* 📱 Mobile responsiveness */
+@media (max-width: 480px) {
+  .to-do-container {
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  input[type="text"], button {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  li div {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+  }
+}
